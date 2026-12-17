@@ -1,0 +1,55 @@
+# UCI HAR-AAL. Same operators as Process1 UCI-HAR-AAL.xml.
+# Locked learners: SVM poly deg 3 / gamma 0.1, LVQ 10/50/0.1, GLM alpha 0.1 intercept true.
+
+seed: 2001
+label: Class
+class_order: first_seen
+class_map:
+  1: Walking
+  2: Walking Upstairs
+  3: Walking Downstairs
+  4: Sitting
+  5: Standing
+  6: Laying
+
+data:
+  uci: data/uci-data/smartphone+dataset+for+human+activity+recognition+har+in+ambient+assisted+living+aal
+
+preprocess:
+  order:
+    - quantile
+    - correlation
+    - uncertainty
+  correlation: 0.99
+  correlation_order: forward
+  uncertainty_bins: 5
+  select_weight: 0.03
+  quantile_percentage: 0.02
+  quantile_threshold: 0.0
+
+svm:
+  kernel: poly
+  degree: 3
+  gamma: 0.1
+  C: 128.0
+  coef0: 4.0
+  cache_size: 3000
+  tol: 0.001
+
+glm:
+  alpha: 0.1
+  lambda: 1.0e-5
+  intercept: true
+  standardize: false
+  seed: 2001
+  nthreads: 1
+  port: 54321
+  max_mem: 4G
+  jar: lib/h2o.jar
+
+lvq:
+  neurons: 10
+  iterations: 50
+  alpha: 0.1
+  measure: cosine
+  seed: 2001

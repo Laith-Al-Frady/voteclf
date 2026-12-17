@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!requirements.lock
+!README.md
+!LICENSE
+!voteclf
+!examples
+!scripts
+**/__pycache__

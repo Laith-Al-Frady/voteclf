@@ -1,0 +1,51 @@
+# Tiny table so `voteclf fit` works after clone, without downloading UCI files.
+
+seed: 2001
+label: Class
+class_order: first_seen
+class_map:
+  0: A
+  1: B
+  2: C
+
+data:
+  train: examples/demo_train.csv
+  test: examples/demo_test.csv
+
+preprocess:
+  order:
+    - quantile
+    - correlation
+    - uncertainty
+  correlation: 0.99
+  uncertainty_bins: 3
+  select_weight: 0.0
+  quantile_percentage: 0.0
+  quantile_threshold: 0.0
+
+svm:
+  kernel: poly
+  degree: 2
+  gamma: 0.2
+  C: 4.0
+  coef0: 1.0
+  cache_size: 200
+  tol: 0.001
+
+glm:
+  alpha: 0.5
+  lambda: 0.01
+  intercept: true
+  standardize: false
+  seed: 2001
+  nthreads: 1
+  port: 54321
+  max_mem: 2G
+  jar: lib/h2o.jar
+
+lvq:
+  neurons: 9
+  iterations: 8
+  alpha: 0.2
+  measure: euclidean
+  seed: 2001

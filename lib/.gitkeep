@@ -1,0 +1,3 @@
+# Place H2O 3.42.0.1's standalone jar here as h2o.jar
+# GitHub rejects files over 100 MB, so the jar is not committed.
+# After clone:  python scripts/fetch_h2o_jar.py

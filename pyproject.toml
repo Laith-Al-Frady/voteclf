@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voteclf-h2o"
+version = "1.0.0"
+description = "Vote ensemble: feature filters + SVM + H2O GLM (Java) + GLVQ. No RapidMiner."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scikit-learn>=1.4",
+  "pyyaml>=6.0",
+  "numba>=0.59",
+  "openpyxl>=3.1",
+  "h2o==3.42.0.1",
+  "setuptools>=68",  # h2o 3.42 imports distutils, removed in Python 3.12
+  "threadpoolctl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+voteclf = "voteclf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["voteclf*"]

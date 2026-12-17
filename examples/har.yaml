@@ -1,0 +1,70 @@
+# UCI HAR (6 activities). Baseline: GLM alpha 0.2, nthreads 1, seed 2001.
+# Download: human+activity+recognition+using+smartphones
+# Unzip so the folder contains train/X_train.txt (often inside "UCI HAR Dataset").
+# Labels 1..6. class_map is display names only.
+
+# ---- GENERAL ----
+seed: 2001                      # random seed; keep it fixed to get the same result again
+label: Class                    # name of the column that holds the class
+class_order: first_seen         # first_seen | sorted | listed; on a vote tie the earlier class wins
+class_map:                      # label in the data: name shown in the reports (display only)
+  1: Walking
+  2: Walking Upstairs
+  3: Walking Downstairs
+  4: Sitting
+  5: Standing
+  6: Laying
+
+# ---- WHERE THE DATA IS ----
+data:
+  # dataset folder; or delete this line and use train: / test: with two CSV files
+  uci: data/uci-data/human+activity+recognition+using+smartphones
+
+# ---- STEP 1: FEATURE SELECTION (training data only) ----
+preprocess:
+  order:                        # filters, applied in this order; delete a line to skip that filter
+    - quantile
+    - correlation
+    - uncertainty
+  correlation: 0.99             # drop one of two features correlated this much; lower = fewer features
+  uncertainty_bins: 3           # bins used when weighting a feature
+  select_weight: 0.03           # minimum feature weight, 0 to 1; higher = fewer features
+  quantile_percentage: 0.02     # a feature must reach the threshold in this share of rows; higher = fewer features
+  quantile_threshold: 0.0       # the value it must reach
+
+# ---- STEP 2: THE THREE MODELS. Model 1: SVM ----
+svm:
+  kernel: poly                  # poly | rbf | linear
+  degree: 6                     # polynomial degree (poly only)
+  gamma: 0.2                    # reach of each training row
+  C: 128.0                      # penalty for training errors; higher = fits the training data harder
+  coef0: 4.0                    # constant term (poly only)
+  cache_size: 3000              # memory in MB, speed only
+  tol: 0.001                    # stopping precision
+
+# ---- Model 2: GLM, trained by H2O ----
+glm:
+  alpha: 0.2                    # 0 = ridge, 1 = lasso, between = mix
+  lambda: 1.0e-5                # regularization strength; higher = simpler model
+  intercept: true               # add a constant term
+  standardize: false            # rescale features before training
+  seed: 2001                    # random seed of the GLM
+  nthreads: 1                   # H2O threads; keep 1 for the published times
+  port: 54321                   # first port to try for the H2O server
+  max_mem: 4G                   # Java memory; raise it for large data
+  jar: lib/h2o.jar              # optional; the h2o package has its own copy
+
+# ---- Model 3: GLVQ ----
+lvq:
+  neurons: 85                   # number of prototypes; not more than the training rows
+  iterations: 30                # passes over the training data
+  alpha: 0.2                    # learning rate
+  measure: cosine               # cosine | euclidean
+  seed: 2001                    # picks the starting prototypes
+
+# Published result, checked by `voteclf bench --check`.
+# Times are shown next to yours but not checked: they depend on the CPU.
+expected:
+  tolerance: 2        # allowed difference in correct test rows
+  original: {features: 561, correct: 2855, predict_total_s: 2.21, per_sample_ms: 0.75}
+  reduced: {features: 245, correct: 2892, fs_time_s: 3.62, predict_total_s: 1.3, per_sample_ms: 0.44}

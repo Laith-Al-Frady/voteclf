@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+outputs/
+.pytest_cache/
+.mypy_cache/
+*.xlsx
+
+# Datasets are downloaded with scripts/fetch_uci.py, never committed
+data/*
+!data/README.md
+!examples/demo_train.csv
+!examples/demo_test.csv
+# ~247 MB — GitHub file limit is 100 MB. Keep a local copy; fetch after clone.
+lib/h2o.jar
+
+
